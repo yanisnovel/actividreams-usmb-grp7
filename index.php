@@ -46,6 +46,11 @@ get("/states", function(){
 });
 
 
+
+
+
+
+
 //////Marks
 
 // Route POST /activities/:activityId/marks : ajoute ou modifie la note d'un étudiant pour une activité
@@ -53,6 +58,19 @@ post("/activities/:activityId/marks", function ($param) {
     global $conn;
     return addMarkController($conn, $param["activityId"]);
 });
+
+
+// Route DELETE /activities/:activityId/marks : supprime la note d'un étudiant pour une activité
+delete("/activities/:activityId/marks", function ($param) {
+    global $conn;
+    $_DELETE = read_delete();
+    $learner_id = $_DELETE["learner_id"];
+    return deleteMarkController($conn, $param["activityId"], $learner_id);
+});
+
+
+
+
 
 
 
