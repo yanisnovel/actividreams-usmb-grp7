@@ -12,11 +12,12 @@ function showSessionByID($conn, $id){
 }
 
 
+// Inscrit une équipe à une session (route POST /activities/:activityId/sessions/:sessionId)
 function subscribeSessionController($conn, $activityId, $sessionId) {
-    if (!isset($_POST['team_id'])) {
-        header("HTTP/1.0 400 Bad Request");
-        return ["error" => "team_id manquant"];
-    }
+    $teamId = $_POST['team_id'];
+    $res = subscribeTeamToSession($conn, $activityId, $sessionId, $teamId);
+    return $res;
+}
 
     $teamId = $_POST['team_id'];
     $res = subscribeTeamToSession($conn, $activityId, $sessionId, $teamId);
