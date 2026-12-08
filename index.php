@@ -6,7 +6,7 @@ include_once "Controllers/LearnerController.php";
 include_once "Controllers/StateController.php";   
 include_once "Controllers/TrainerController.php";
 include_once "Controllers/TeamController.php";
-
+include_once "Controllers/MarkController.php";
 
 $conn = db();
 
@@ -43,6 +43,15 @@ get("/trainers/:trainerId", function ($param) {
 get("/states", function(){
     global $conn;
     return showAllStates($conn);
+});
+
+
+//////Marks
+
+// Route POST /activities/:activityId/marks : ajoute ou modifie la note d'un étudiant pour une activité
+post("/activities/:activityId/marks", function ($param) {
+    global $conn;
+    return addMarkController($conn, $param["activityId"]);
 });
 
 
