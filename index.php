@@ -45,8 +45,9 @@ post("/learners", function () {
 
 
 get("/learners/:learnerId", function ($param) {
-    $learner_id = $param['learnerId'];
-});
+    global $conn;                                 
+    $learner_id = $param['learnerId'];            
+    return showLearnerByID($conn, $learner_id);});
 
 put("/learners/:learnerId", function () {
     $_PUT = read_put();
