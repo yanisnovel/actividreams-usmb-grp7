@@ -19,6 +19,10 @@ function subscribeSessionController($conn, $activityId, $sessionId) {
     return $res;
 }
 
-
+// Désinscrit une équipe d'une session (route DELETE /activities/:activityId/sessions/:sessionId)
+function unsubscribeSessionController($conn, $activityId, $teamId) {
+    $res = unsubscribeTeamFromSession($conn, $activityId, $teamId);
+    return $res;
+}
 
 ?>
