@@ -40,6 +40,3 @@ function subscribeTeamToSession($conn, $activityId, $sessionId, $teamId) {
 
 ?>
 
-
-
-?>
