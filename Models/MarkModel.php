@@ -22,4 +22,14 @@ function deleteMark($conn, $activity_id, $learner_id) {
     return $result;
 }
 
+// Cherche si l'étudiant a déjà une note pour cette activité (renvoie null sinon)
+function getMark($conn, $student_number, $activity_id){
+    $sql = "SELECT * FROM Mark WHERE student_number = '$student_number' AND activity_id = $activity_id";
+    $result = mysqli_query($conn, $sql);
+    $mark = mysqli_fetch_assoc($result);
+    return $mark;
+}
+
+
+
 ?>
