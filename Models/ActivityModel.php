@@ -2,7 +2,7 @@
 
 function getAllActivities($conn) {
     $activities = [];
-    $sql = "SELECT * FROM Activity";
+    $sql = "SELECT activity_id AS id, title AS name, syllabus, point_cost AS coin, session_count AS maxTeams FROM Activity";    
     $result = mysqli_query($conn, $sql);
     while ($row = mysqli_fetch_assoc($result)){
         $activities[] = $row;

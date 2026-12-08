@@ -2,7 +2,7 @@
 
 function getAllStates($conn) {
     $states = [];
-    $sql = "SELECT * FROM State";
+    $sql = "SELECT state_id AS id, title, color, icon FROM State";    
     $result = mysqli_query($conn, $sql);
     while ($row = mysqli_fetch_assoc($result)){
         $states[] = $row;

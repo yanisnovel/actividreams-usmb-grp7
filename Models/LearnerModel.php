@@ -17,4 +17,12 @@ function getLearnerbyID($conn, $id){
     return $learner;
 }
 
+function getLearnerbyLogin($conn, $mail, $password){
+    $sql = "SELECT * FROM Student WHERE email = '$mail' AND password = '$password'";
+    $result = mysqli_query($conn, $sql);
+    $learner = mysqli_fetch_assoc($result);
+    return $learner;
+}
+
+
 ?>

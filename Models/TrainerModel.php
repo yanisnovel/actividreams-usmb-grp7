@@ -1,20 +1,20 @@
 <?php
 
-function getAllTrainers($conn) {
-    $trainers = [];
-    $sql = "SELECT * FROM Teacher";
+function getAllStates($conn) {
+    $states = [];
+    $sql = "SELECT * FROM State";
     $result = mysqli_query($conn, $sql);
     while ($row = mysqli_fetch_assoc($result)){
-        $trainers[] = $row;
+        $states[] = $row;
     }
-    return $trainers;
+    return $states;
 }
 
-function getTrainerbyID($conn, $id){
-    $sql = "SELECT * FROM Teacher WHERE id_teacher = $id";
+function getStatebyID($conn, $id){
+    $sql = "SELECT * FROM State WHERE state_id = $id";
     $result = mysqli_query($conn, $sql);
-    $trainer = mysqli_fetch_assoc($result);
-    return $trainer;
+    $state = mysqli_fetch_assoc($result);
+    return $state;
 }
 
 ?>

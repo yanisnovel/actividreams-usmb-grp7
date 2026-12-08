@@ -1,9 +1,14 @@
 <?php
 include_once "bdd.php";
 include_once "utility.php";
-include "Controllers/ActivityController.php";
+include_once "Controllers/ActivityController.php";
+include_once "Controllers/LearnerController.php";
+include_once "Controllers/StateController.php";   
 
 $conn = db();
+
+
+//////Activities
 
 // Route GET /activities : récupère et renvoie toutes les activités en utilisant la connexion $conn
 get("/activities", function (){
@@ -19,9 +24,24 @@ get("/activities/:activityId", function ($param){
 });
 
 
+//////States
+
+// Route GET /states : renvoie la liste de tous les états possibles d'un étudiant (en ligne, occupé...)
+get("/states", function(){
+    global $conn;
+    return showAllStates($conn);
+});
 
 
 
+//////Learner
+
+
+// Route POST /learners  connecte un étudiant en vérifiant son mail et son mot de passe envoyés par le formulaire
+post("/learners", function () {
+    global $conn;
+    return loginController($conn);
+});
 
 
 get("/learners/:learnerId", function ($param) {

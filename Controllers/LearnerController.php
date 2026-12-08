@@ -11,5 +11,13 @@ function showLearnerByID($conn, $id){
     return $learner;
 }
 
+function loginController($conn){
+    $mail = $_POST["mail"];
+    $password = $_POST["password"];
+    $learner = getLearnerbyLogin($conn, $mail, $password);
+    return $learner;
+}
+
+
 
 ?>
