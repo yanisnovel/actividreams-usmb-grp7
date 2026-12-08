@@ -2,7 +2,7 @@
 
 function getAllStates($conn) {
     $states = [];
-    $sql = "SELECT * FROM Skill";
+    $sql = "SELECT * FROM State";
     $result = mysqli_query($conn, $sql);
     while ($row = mysqli_fetch_assoc($result)){
         $states[] = $row;
@@ -11,7 +11,7 @@ function getAllStates($conn) {
 }
 
 function getStatebyID($conn, $id){
-    $sql = "SELECT * FROM Skill WHERE skill_id = $id";
+    $sql = "SELECT * FROM State WHERE state_id = $id";
     $result = mysqli_query($conn, $sql);
     $state = mysqli_fetch_assoc($result);
     return $state;
