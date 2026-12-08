@@ -18,3 +18,11 @@ elseif (preg_match('#^/activities/(\d+)/comments$#', $uri, $matches) && $method 
     $activityId = (int)$matches[1];
     addComment($pdo, $activityId);
 }
+
+// Route DELETE /activities/:activityId/comments/:commentId : supprime un commentaire
+delete("/activities/:activityId/comments/:commentId", function ($param) {
+    global $conn;
+    $activity_id = $param["activityId"];
+    $comment_id = $param["commentId"];
+    return deleteCommentController($conn, $activity_id, $comment_id);
+});
