@@ -17,26 +17,27 @@ function getSessionbyID($conn, $id){
     return $session;
 }
 
-// Inscrit une équipe (group_id) à l'activité liée à la session
+// Inscrit une équipe à l'activité de la session (renvoie true si c'est fait, false sinon)
 function subscribeTeamToSession($conn, $activityId, $sessionId, $teamId) {
-    // 1. Vérifie que la session existe bien pour cette activité
-    $sessionSql = "SELECT * FROM Session WHERE session_id = '$sessionId' AND activity_id = '$activityId'";
-    $sessionResult = mysqli_query($conn, $sessionSql);
-    if (mysqli_num_rows($sessionResult) === 0) {
-        return "not_found";
+    $res = false;
+
+    // 1. On cherche la session (elle doit appartenir à cette activité)
+    $sql = "SELECT * FROM Session WHERE session_id = $sessionId AND activity_id = $activityId";
+    $result = mysqli_query($conn, $sql);
+    $session = mysqli_fetch_assoc($result);
+
+    // 2. On regarde si l'équipe est déjà inscrite à cette activité
+    $sql = "SELECT * FROM Registration WHERE group_id = $teamId AND activity_id = $activityId";
+    $result = mysqli_query($conn, $sql);
+    $registration = mysqli_fetch_assoc($result);
+
+    // 3. Si la session existe et que l'équipe n'est pas encore inscrite, on l'inscrit
+    if ($session != null && $registration == null) {
+        $sql = "INSERT INTO Registration (group_id, activity_id) VALUES ($teamId, $activityId)";
+        $res = mysqli_query($conn, $sql);
     }
 
-    // 2. Vérifie si l'équipe est déjà inscrite
-    $checkSql = "SELECT * FROM Registration WHERE group_id = '$teamId' AND activity_id = '$activityId'";
-    $checkResult = mysqli_query($conn, $checkSql);
-    if (mysqli_num_rows($checkResult) > 0) {
-        return "already_registered";
-    }
-
-    // 3. Insère l'inscription
-    $sql = "INSERT INTO Registration (group_id, activity_id) VALUES ('$teamId', '$activityId')";
-    return mysqli_query($conn, $sql);
+    return $res;
 }
-
 ?>
 
