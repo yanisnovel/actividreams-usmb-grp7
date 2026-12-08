@@ -8,6 +8,7 @@ include_once "Controllers/TrainerController.php";
 include_once "Controllers/TeamController.php";
 include_once "Controllers/MarkController.php";
 include_once "Controllers/SessionController.php";
+include_once "Controllers/CommentsController.php";
 
 $conn = db();
 
@@ -64,7 +65,13 @@ post("/activities/:activityId/sessions/:sessionId", function ($param) {
     return subscribeSessionController($conn, $param["activityId"], $param["sessionId"]);
 });
 
-
+// Route DELETE /activities/:activityId/sessions/:sessionId : désinscrit une équipe d'une session
+delete("/activities/:activityId/sessions/:sessionId", function ($param) {
+    global $conn;
+    $_DELETE = read_delete();
+    $team_id = $_DELETE["team_id"];
+    return unsubscribeSessionController($conn, $param["activityId"], $team_id);
+});
 
 //////Marks
 
@@ -85,7 +92,19 @@ delete("/activities/:activityId/marks", function ($param) {
 
 
 
+//////Comments
 
+// Route POST /activities/:activityId/comments : ajoute un commentaire sur une activité
+post("/activities/:activityId/comments", function ($param) {
+    global $conn;
+    return addCommentController($conn, $param["activityId"]);
+});
+
+// Route DELETE /activities/:activityId/comments/:commentId : supprime un commentaire
+delete("/activities/:activityId/comments/:commentId", function ($param) {
+    global $conn;
+    return deleteCommentController($conn, $param["activityId"], $param["commentId"]);
+});
 
 
 
