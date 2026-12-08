@@ -13,7 +13,7 @@ function getAllSessions($conn) {
 function getSessionbyID($conn, $id){
     $sql = "SELECT * FROM Session WHERE session_id = $id";
     $result = mysqli_query($conn, $sql);
-    $learner = mysqli_fetch_assoc($result);
+    $session = mysqli_fetch_assoc($result);
     return $session;
 }
 
