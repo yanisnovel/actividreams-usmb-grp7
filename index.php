@@ -7,6 +7,7 @@ include_once "Controllers/StateController.php";
 include_once "Controllers/TrainerController.php";
 include_once "Controllers/TeamController.php";
 include_once "Controllers/MarkController.php";
+include_once "Controllers/SessionController.php";
 
 $conn = db();
 
@@ -48,7 +49,14 @@ get("/states", function(){
 
 
 
+//////Sessions
 
+// Route GET /activities/:activityId/sessions/:sessionId : renvoie les infos d'une session grâce à son ID
+get("/activities/:activityId/sessions/:sessionId", function ($param) {
+    global $conn;
+    $session_id = $param["sessionId"];
+    return showSessionByID($conn, $session_id);
+});
 
 
 //////Marks
