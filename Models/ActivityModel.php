@@ -2,7 +2,8 @@
 
 function getAllActivities($conn) {
     $activities = [];
-    $sql = "SELECT activity_id AS id, title AS name, syllabus, point_cost AS coin, session_count AS maxTeams FROM Activity";    
+    $sql = "SELECT activity_id AS id, title AS name, syllabus, point_cost
+     AS coin, session_count AS maxTeams FROM Activity";    // Le mot As en SQL pour renommer une collonne ce qui simplifie pur le mettre en format du swagger
     $result = mysqli_query($conn, $sql);
     while ($row = mysqli_fetch_assoc($result)){
         $activities[] = $row;
