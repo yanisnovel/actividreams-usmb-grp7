@@ -4,6 +4,9 @@ include_once "utility.php";
 include_once "Controllers/ActivityController.php";
 include_once "Controllers/LearnerController.php";
 include_once "Controllers/StateController.php";   
+include_once "Controllers/TrainerController.php";
+include_once "Controllers/TeamController.php";
+
 
 $conn = db();
 
@@ -24,6 +27,16 @@ get("/activities/:activityId", function ($param){
 });
 
 
+//////Trainers
+
+// Route GET /trainers/:trainerId : renvoie les infos d'un prof grâce à son ID dans l'URL
+get("/trainers/:trainerId", function ($param) {
+    global $conn;
+    $trainer_id = $param['trainerId'];
+    return showTrainerByID($conn, $trainer_id);
+});
+
+
 //////States
 
 // Route GET /states : renvoie la liste de tous les états possibles d'un étudiant (en ligne, occupé...)
@@ -31,6 +44,7 @@ get("/states", function(){
     global $conn;
     return showAllStates($conn);
 });
+
 
 
 
@@ -49,9 +63,12 @@ get("/learners/:learnerId", function ($param) {
     $learner_id = $param['learnerId'];            
     return showLearnerByID($conn, $learner_id);});
 
-put("/learners/:learnerId", function () {
+// Route PUT /learners/:learnerId : modifie le mot de passe d'un étudiant
+put("/learners/:learnerId", function ($param) {
+    global $conn;
     $_PUT = read_put();
     $user_pwd = $_PUT['password'];
+    return updatePasswordController($conn, $param['learnerId'], $user_pwd);
 });
 
 header("HTTP/1.0 404");

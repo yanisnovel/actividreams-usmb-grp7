@@ -18,6 +18,19 @@ function loginController($conn){
     return $learner;
 }
 
+// Modifie le mot de passe d'un étudiant
+function updatePassword($conn, $id, $password){
+    $sql = "UPDATE Student SET password = '$password' WHERE student_number = '$id'";
+    $result = mysqli_query($conn, $sql);
+    return $result;
+}
+
+
+// Change le mot de passe d'un étudiant (route PUT /learners/:learnerId)
+function updatePasswordController($conn, $id, $password){
+    $res = updatePassword($conn, $id, $password);
+    return $res;
+}
 
 
 ?>

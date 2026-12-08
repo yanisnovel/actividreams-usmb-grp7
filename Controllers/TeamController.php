@@ -8,6 +8,8 @@ function showAllTeams($conn) {
 
 function showTeamByID($conn, $id){
     $team = getTeambyID($conn, $id);
+    $team["learners"] = [];
+    $team["sessions"] = [];
     return $team;
 }
 

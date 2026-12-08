@@ -26,4 +26,12 @@ function getLearnerbyLogin($conn, $mail, $password){
     return $learner;
 }
 
+// Modifie le mot de passe d'un étudiant
+function updatePassword($conn, $id, $password){
+    $sql = "UPDATE Student SET password = '$password' WHERE student_number = '$id'";
+    $result = mysqli_query($conn, $sql);
+    return $result;
+}
+
+
 ?>

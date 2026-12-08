@@ -11,7 +11,8 @@ function getAllTrainers($conn) {
 }
 
 function getTrainerbyID($conn, $id){
-    $sql = "SELECT * FROM trainers WHERE id = $id";
+    // Table Teacher + AS pour avoir les noms du Swagger
+    $sql = "SELECT id_teacher AS id, prenom AS firstName, nom AS lastName, mail AS email FROM Teacher WHERE id_teacher = $id";    
     $result = mysqli_query($conn, $sql);
     $trainer = mysqli_fetch_assoc($result);
     return $trainer;
