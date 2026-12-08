@@ -58,6 +58,13 @@ get("/activities/:activityId/sessions/:sessionId", function ($param) {
     return showSessionByID($conn, $session_id);
 });
 
+// Route POST /activities/:activityId/sessions/:sessionId : inscrit une équipe à une session
+post("/activities/:activityId/sessions/:sessionId", function ($param) {
+    global $conn;
+    return subscribeSessionController($conn, $param["activityId"], $param["sessionId"]);
+});
+
+
 
 //////Marks
 
