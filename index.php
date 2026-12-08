@@ -1,6 +1,7 @@
 <?php
 include_once "bdd.php";
 include_once "utility.php";
+include_once "Controllers/CommentsController.php";
 
 get("/learners/:learnerId", function ($param) {
     $learner_id = $param['learnerId'];
