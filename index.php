@@ -12,3 +12,9 @@ put("/learners/:learnerId", function () {
 });
 
 header("HTTP/1.0 404");
+
+elseif (preg_match('#^/activities/(\d+)/comments$#', $uri, $matches) && $method === 'POST') {
+    require_once 'controllers/comments.php';
+    $activityId = (int)$matches[1];
+    addComment($pdo, $activityId);
+}
