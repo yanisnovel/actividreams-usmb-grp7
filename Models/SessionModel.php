@@ -39,5 +39,15 @@ function subscribeTeamToSession($conn, $activityId, $sessionId, $teamId) {
 
     return $res;
 }
+
+// Désinscrit une équipe de l'activité de la session
+function unsubscribeTeamFromSession($conn, $activityId, $teamId) {
+    $sql = "DELETE FROM Registration WHERE group_id = $teamId AND activity_id = $activityId";
+    $result = mysqli_query($conn, $sql);
+    return $result;
+}
+
+
+
 ?>
 
