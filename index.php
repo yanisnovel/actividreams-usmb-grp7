@@ -55,21 +55,11 @@ put("/learners/:learnerId", function () {
 });
 
 
-
-//////Teams
-
-// Route GET /teams/:team_id : récupère et renvoie une équipe grâce à son ID dans l'URL
-get("/teams/:team_id", function ($param) {
+get("/activities/:activity_id/sessions/:session_id", function ($param) {
     global $conn;
-    $team_id = $param["team_id"];
-    if (!ctype_digit((string) $team_id)) {
-        http_response_code(400);
-        return json_encode(["error" => "team_id must be an integer"]);
-    }
-    return showTeamByID($conn, (int) $team_id);
-});
-
-
+    $activity_id = $param['activity_id'];
+    $session_id = $param['session_id'];
+    return showSessionByID($conn, $activity_id, $session_id);});
 header("HTTP/1.0 404");
 
 
