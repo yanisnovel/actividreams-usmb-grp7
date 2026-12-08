@@ -23,14 +23,14 @@ function subscribeTeamToSession($conn, $activityId, $sessionId, $teamId) {
     $sessionSql = "SELECT * FROM Session WHERE session_id = '$sessionId' AND activity_id = '$activityId'";
     $sessionResult = mysqli_query($conn, $sessionSql);
     if (mysqli_num_rows($sessionResult) === 0) {
-        return "pas_trouver";
+        return "not_found";
     }
 
     // 2. Vérifie si l'équipe est déjà inscrite
     $checkSql = "SELECT * FROM Registration WHERE group_id = '$teamId' AND activity_id = '$activityId'";
     $checkResult = mysqli_query($conn, $checkSql);
     if (mysqli_num_rows($checkResult) > 0) {
-        return "deja_enregistrer";
+        return "already_registered";
     }
 
     // 3. Insère l'inscription
