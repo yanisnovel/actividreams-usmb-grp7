@@ -19,4 +19,12 @@ function addMarkController($conn, $activity_id){
 }
 
 
+// Fonction pour supprimer la note d'un étudiant pour une activité :
+function deleteMarkController($conn, $activity_id, $learner_id){
+    $res = deleteMark($conn, $activity_id, $learner_id);
+    return $res;
+}
+
+
+
 ?>
