@@ -1,26 +1,20 @@
 <?php
-require_once 'models/CommentModel.php';
+include 'Models/CommentModel.php';
 
-function addComment(PDO $pdo, int $activityId): void {
-    $learnerId = $_POST['learner_id'] ?? null;
-    $message = trim($_POST['message'] ?? '');
+function addCommentController($conn, $activity_id) {
+    $learner_id = $_POST['learner_id'];
+    $message = $_POST['message'];
 
-    // Vérification basique des paramètres obligatoires
-    if (!$learnerId || $message === '') {
-        http_response_code(400);
-        echo json_encode(['error' => 'learner_id et message sont requis']);
-        return;
+    if ($learner_id == null || $message == '') {
+        return ['error' => 'learner_id et message sont requis'];
     }
 
-    try {
-        $commentId = insertComment($pdo, $activityId, (int)$learnerId, $message);
-        http_response_code(200); // La doc OpenAPI attend un code 200
-        echo json_encode([
-            'status' => 'success',
-            'id' => $commentId
-        ]);
-    } catch (PDOException $e) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Erreur lors de l\'ajout du commentaire']);
-    }
+    $success = insertComment($conn, $activity_id, $learner_id, $message);
+    return ['success' => $success];
 }
+
+function deleteCommentController($conn, $activity_id, $comment_id) {
+    $success = deleteComment($conn, $activity_id, $comment_id);
+    return ['success' => $success];
+}
+?>
