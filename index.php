@@ -1,14 +1,78 @@
 <?php
 include_once "bdd.php";
 include_once "utility.php";
+include_once "Controllers/ActivityController.php";
+include_once "Controllers/LearnerController.php";
+include_once "Controllers/StateController.php";   
+include_once "Controllers/TrainerController.php";
+include_once "Controllers/TeamController.php";
 
-get("/learners/:learnerId", function ($param) {
-    $learner_id = $param['learnerId'];
+
+$conn = db();
+
+
+//////Activities
+
+// Route GET /activities : récupère et renvoie toutes les activités en utilisant la connexion $conn
+get("/activities", function (){
+    global $conn;
+    return showAllactivities($conn);
 });
 
-put("/learners/:learnerId", function () {
+// Route GET /activities/:activityId : récupère et renvoie une seule activité grâce à son ID dans l'URL
+get("/activities/:activityId", function ($param){
+    global $conn;
+    $id_activity = $param["activityId"];
+    return showAllactivitiesByID($conn, $id_activity);
+});
+
+
+//////Trainers
+
+// Route GET /trainers/:trainerId : renvoie les infos d'un prof grâce à son ID dans l'URL
+get("/trainers/:trainerId", function ($param) {
+    global $conn;
+    $trainer_id = $param['trainerId'];
+    return showTrainerByID($conn, $trainer_id);
+});
+
+
+//////States
+
+// Route GET /states : renvoie la liste de tous les états possibles d'un étudiant (en ligne, occupé...)
+get("/states", function(){
+    global $conn;
+    return showAllStates($conn);
+});
+
+
+
+
+//////Learner
+
+
+// Route POST /learners  connecte un étudiant en vérifiant son mail et son mot de passe envoyés par le formulaire
+post("/learners", function () {
+    global $conn;
+    return loginController($conn);
+});
+
+
+get("/learners/:learnerId", function ($param) {
+    global $conn;                                 
+    $learner_id = $param['learnerId'];            
+    return showLearnerByID($conn, $learner_id);});
+
+// Route PUT /learners/:learnerId : modifie le mot de passe d'un étudiant
+put("/learners/:learnerId", function ($param) {
+    global $conn;
     $_PUT = read_put();
     $user_pwd = $_PUT['password'];
+    return updatePasswordController($conn, $param['learnerId'], $user_pwd);
 });
 
 header("HTTP/1.0 404");
+
+
+
+
