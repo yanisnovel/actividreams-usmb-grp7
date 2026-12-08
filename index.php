@@ -13,7 +13,7 @@ include_once "Controllers/CommentsController.php";
 $conn = db();
 
 
-//////Activities
+/////Activities
 
 // Route GET /activities : récupère et renvoie toutes les activités en utilisant la connexion $conn
 get("/activities", function (){
