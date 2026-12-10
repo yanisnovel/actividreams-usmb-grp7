@@ -6,6 +6,7 @@ function getAllActivities($conn) {
      AS coin, session_count AS maxTeams FROM Activity";    // Le mot As en SQL pour renommer une collonne ce qui simplifie pur le mettre en format du swagger
     $result = mysqli_query($conn, $sql);
     while ($row = mysqli_fetch_assoc($result)){
+        $row["period"] = [];        
         $activities[] = $row;
     }
     return $activities;

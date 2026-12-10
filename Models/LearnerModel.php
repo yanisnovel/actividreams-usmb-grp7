@@ -33,5 +33,12 @@ function updatePassword($conn, $id, $password){
     return $result;
 }
 
+// Modifie l'état d'un étudiant (en ligne, occupé...)
+function updateState($conn, $id, $state_id){
+    $sql = "UPDATE Student SET state_id = $state_id WHERE student_number = '$id'";
+    $result = mysqli_query($conn, $sql);
+    return $result;
+}
+
 
 ?>

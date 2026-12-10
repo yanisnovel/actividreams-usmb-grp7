@@ -48,7 +48,14 @@ get("/states", function(){
 });
 
 
+//////Teams
 
+// Route GET /teams/:teamId : renvoie les infos d'une équipe grâce à son ID dans l'URL
+get("/teams/:teamId", function ($param) {
+    global $conn;
+    $team_id = $param['teamId'];
+    return showTeamByID($conn, $team_id);
+});
 
 //////Sessions
 
@@ -118,6 +125,13 @@ post("/learners", function () {
     return loginController($conn);
 });
 
+// Route PUT /learners/:learnerId/state : modifie l'état d'un étudiant (en ligne, occupé...)
+put("/learners/:learnerId/state", function ($param) {
+    global $conn;
+    $_PUT = read_put();
+    $state_id = $_PUT['state_id'];
+    return updateStateController($conn, $param['learnerId'], $state_id);
+});
 
 get("/learners/:learnerId", function ($param) {
     global $conn;                                 
